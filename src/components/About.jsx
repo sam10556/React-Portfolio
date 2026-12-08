@@ -53,7 +53,7 @@ const TextCircleAnimation = () => {
           }}
         >
           <textPath href="#circlePath" startOffset="0">
-            FULL-STACK &nbsp; WEB &nbsp; DEVELOPER
+            GROWTH &nbsp;&&nbsp; REVENUE&nbsp; ENGINEER &nbsp;
           </textPath>
         </text>
       </motion.svg>
@@ -167,33 +167,31 @@ const About = () => {
               onMouseLeave={textLeave}
               className="text-[#2d2e32] dark:text-white lg:text-[2.5rem] text-4xl font-semibold mb-8"
             >
-              Full Stack Developer <br /> based in Gujarat, India 📍
+              GTM Engineer <br /> based in Gujarat, India 📍
             </h4>
             <p className="text-[#767676] dark:text-gray-300 text-[1.75rem] font-medium">
-              Hey, I'm Samyak — whether it's building a single-page web app or a
-              full-blown multi-page project, I'm always ready to dive in and
-              make it happen.
-              <br />
-              <br />
-              I focus on creating clean, user-friendly websites that not only
-              look great but actually make sense — smooth experience, fast
-              performance, and scalable for the long run.
-              <br />
-              <br />
-              Smooth operator with the MERN stack, and always up for a new
-              challenge.
-              <br />
-              <br />
-              When I'm not coding, you’ll probably find me playing football,
-              watching football.
-            </p>
+  Hey, I'm Samyak. I've been in this field for the past 2 years, and I've never felt more passionate about my work.
+  <br />
+  <br />
+  I've built lead enrichment engines, automated lead-routing pipelines,
+  signal-based lead generation, and paid acquisition systems that turn
+  messy, repetitive GTM work into something that runs on its own.
+  <br />
+  <br />
+  Very comfy across the stack that powers modern GTM: Clay,
+  Python, SQL, HubSpot, Zapier, Apollo, and more.
+  <br />
+  <br />
+  Outside of work, you'll probably find me playing an
+  indie rock song on my guitar or football.
+</p>
 
             {/* Download CV Button */}
             <div className="flex gap-4 items-center justify-center lg:justify-start mt-8">
               <button
                 type="button"
                 className="text-white bg-gradient-to-r from-cyan-500 to-blue-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-cyan-300 dark:focus:ring-cyan-800 font-medium rounded-lg text-3xl px-5 py-2.5 text-center me-2 mb-2"
-                onClick={() => window.open("/CV/SamyakShah-Resume.pdf")}
+                onClick={() => window.open("/public/CV/Samyak_Shah_GTM.pdf")}
               >
                 Download CV
               </button>

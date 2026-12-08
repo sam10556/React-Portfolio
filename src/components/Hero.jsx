@@ -1,21 +1,69 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { WaterfallEnrichment, OutboundCampaign, LeadRouting } from "./animations";
 
-const fadeIn = {
-  initial: { opacity: 0, y: 100 },
-  animate: (idx) => ({
+// One flat list, icons only, in each brand's original colours.
+// `icon`       = full-colour logo from Iconify's "logos" set
+// `local`      = optional SVG/PNG of your own in /public/icons (tried first)
+// `domain`     = last-resort fallback: the site's favicon
+// `invertDark` = for black logos that would vanish on a dark background
+const stack = [
+  { name: "Clay", local: "/icons/clay.svg", domain: "clay.com" },
+  { name: "Apollo.io", local: "/icons/apollo.svg", domain: "apollo.io" },
+  { name: "Hunter", local: "/icons/hunter.svg", domain: "hunter.io" },
+  { name: "HubSpot", icon: "logos/hubspot-icon", domain: "hubspot.com" },
+  { name: "Zapier", icon: "logos/zapier-icon", domain: "zapier.com" },
+  { name: "GA4", icon: "logos/google-analytics", domain: "analytics.google.com" },
+  { name: "Power BI", icon: "logos/microsoft-power-bi", domain: "powerbi.com" },
+  { name: "Python", icon: "logos/python", domain: "python.org" },
+  { name: "Node.js", icon: "logos/nodejs-icon", domain: "nodejs.org" },
+  { name: "Next.js", icon: "logos/nextjs-icon", domain: "nextjs.org", invertDark: true },
+  { name: "MongoDB", icon: "logos/mongodb-icon", domain: "mongodb.com" },
+];
+
+const tileAnim = {
+  initial: { opacity: 0, y: 30 },
+  animate: (i) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: 0.3 * idx },
+    transition: { delay: 0.05 * i, duration: 0.4 },
   }),
 };
 
-const skillIcons = [
-  "react,next",
-  "mongodb,express,nodejs",
-  "git,javascript",
-  "php,cpp",
-];
+const ToolIcon = ({ tool, index, onEnter, onLeave }) => {
+  // Try each source in order; move to the next if one fails to load
+  const sources = [
+    tool.local,
+    tool.icon && `https://api.iconify.design/${tool.icon}.svg`,
+    `https://www.google.com/s2/favicons?domain=${tool.domain}&sz=128`,
+  ].filter(Boolean);
+
+  const [step, setStep] = useState(0);
+  const src = sources[step];
+  const isFavicon = step === sources.length - 1;
+
+  return (
+    <motion.li
+      variants={tileAnim}
+      initial="initial"
+      whileInView="animate"
+      custom={index}
+    >
+      <img
+        src={src}
+        alt={tool.name}
+        title={tool.name}
+        loading="lazy"
+        onMouseEnter={onEnter}
+        onMouseLeave={onLeave}
+        onError={() => setStep((s) => Math.min(s + 1, sources.length - 1))}
+        className={`h-[3.6rem] w-[3.6rem] sm:h-[4.2rem] sm:w-[4.2rem] lg:h-[4.6rem] lg:w-[4.6rem] object-contain transition-transform duration-300 ease-in-out hover:-translate-y-1.5 ${
+          isFavicon ? "rounded-lg" : ""
+        } ${tool.invertDark ? "dark:invert" : ""}`}
+      />
+    </motion.li>
+  );
+};
 
 const Hero = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -91,12 +139,12 @@ const Hero = () => {
                 onMouseLeave={textLeave}
                 className="text-[#2D2E32] dark:text-white lg:text-[6.5rem] md:text-7xl sm:text-6xl text-6xl mb-8 mt-8 font-bold"
               >
-                Full Stack Developer
+                Growth Engineer 🧲
               </h1>
 
               <p className="text-[#555555] dark:text-gray-300 text-[1.8rem]">
-                Hi, I'm Samyak Shah. A Passionate Full Stack Web Developer Based
-                In Gujarat, India. 📍
+                Hi, I'm Samyak Shah. I build the automation and revenue
+                systems that connect marketing, sales, and growth data.
               </p>
 
               {/* Social Icons */}
@@ -104,9 +152,9 @@ const Hero = () => {
                 {/* LinkedIn Icon */}
                 <a
                   href="https://www.linkedin.com/in/samyak-shah-dev/"
+                  aria-label="LinkedIn"
                   className="text-[#2d2e32] dark:text-white text-5xl transition-all hover:text-[#147EFB] dark:hover:text-[#147EFB]"
                 >
-                  {/* SVG ICON */}
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="32"
@@ -129,9 +177,9 @@ const Hero = () => {
                 {/* GitHub Icon */}
                 <a
                   href="https://github.com/sam10556"
+                  aria-label="GitHub"
                   className="text-[#2d2e32] dark:text-white text-5xl transition-all hover:text-[#147EFB] dark:hover:text-[#147EFB]"
                 >
-                  {/* SVG ICON */}
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="32"
@@ -158,30 +206,24 @@ const Hero = () => {
           </div>
 
           {/* Tech Stack */}
-          <div className="flex flex-col lg:flex-row items-center bottom-20 text-[#767676] dark:text-gray-400 text-3xl left-0 lg:absolute static text-center">
+          <div className="flex flex-col lg:flex-row items-center bottom-20 left-0 lg:absolute static text-center gap-8 lg:gap-12 lg:max-w-full">
             <p
               onMouseEnter={textEnter}
               onMouseLeave={textLeave}
-              className="text-[#2d2e32] dark:text-white border-b-2 lg:border-b-0 lg:border-r-2 border-[#2d2e32] dark:border-gray-600 font-semibold mb-8 pb-8 lg:mb-0 lg:pb-0 lg:mr-20 lg:pr-8"
+              className="text-[#2d2e32] dark:text-white text-3xl font-semibold border-b-2 lg:border-b-0 lg:border-r-2 border-[#2d2e32] dark:border-gray-600 pb-6 lg:pb-0 lg:pr-10 whitespace-nowrap"
             >
-              Tech Stack
+              GTM Stack
             </p>
-            <ul className="flex gap-12 justify-center flex-wrap py-5">
-              {skillIcons.map((icons, idx) => (
-                <motion.li
-                  key={idx}
-                  variants={fadeIn}
-                  initial="initial"
-                  whileInView="animate"
-                  custom={idx}
-                >
-                  <img
-                    src={`https://skillicons.dev/icons?i=${icons}`}
-                    onMouseEnter={textEnter}
-                    onMouseLeave={textLeave}
-                    className="h-20 hover:transform hover:translate-y-4 hover:duration-300 hover:ease-in-out"
-                  />
-                </motion.li>
+
+            <ul className="flex flex-wrap justify-center gap-x-8 gap-y-6 sm:gap-x-10 lg:gap-x-12">
+              {stack.map((tool, i) => (
+                <ToolIcon
+                  key={tool.name}
+                  tool={tool}
+                  index={i}
+                  onEnter={textEnter}
+                  onLeave={textLeave}
+                />
               ))}
             </ul>
           </div>

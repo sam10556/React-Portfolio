@@ -19,33 +19,42 @@ const fadeIn = {
 };
 
 const projects = [
+{
+  title: "Inbound Lead Qualification & Routing Pipeline",
+  description:
+    "Built an automated pipeline that routes Meta ad leads straight into HubSpot with real-time qualification and enrichment. Each lead is scored and run through hygiene checks before it reaches the CRM, so SDRs only see clean, prioritized records. Slack alerts give SDRs context on each lead before they reach out, and manual lead entry is gone. The flow was tested against edge cases to make sure unusual or incomplete leads are handled correctly.",
+  techStack: ["Clay", "HubSpot", "Slack", "Meta Ads"],
+  imgSrc: "/image/clay.webp",
+  codeLink: "#",
+  demoLink: "#",
+},
   {
     title: "OvenOnWheels",
     description:
-      "The Pizza Shop Web App is a modern platform for online pizza ordering and management, built with Next.js, MongoDB, Stripe, and Cloudinary. It features a user-friendly interface for customers to browse, customize, and order pizzas, with secure payment processing via Stripe. A unique AI-powered Pizza Customization Assistant personalizes recommendations based on customer preferences, dietary needs, and order history, enhancing the user experience.  The admin panel allows efficient management of menu items, categories, users, and orders, with dynamic image handling powered by Cloudinary. With a clean and responsive design, the app delivers a seamless experience for both customers and administrators, making it an ideal solution for pizza businesses.",
-    techStack: ["Next.js", "MongoDB", "Node.js", "Stripe"],
+      "The Pizza Shop Web App is a modern platform for online pizza ordering and management, built with Next.js, MongoDB, Stripe, and Cloudinary. A unique AI-powered Pizza Customization Assistant personalizes recommendations based on customer preferences, dietary needs, and order history, logging preferences to a CRM. Automated reminder emails prompting repeat orders drove a 66% increase in repeat purchases and retention. The admin panel allows efficient management of menu items, categories, users, and orders, with dynamic image handling powered by Cloudinary.",
+    techStack: ["Next.js", "MongoDB", "Node.js", "Stripe", "HubSpot API"],
     imgSrc: "/image/OvenOnWheels.png",
     codeLink: "https://github.com/sam10556/OvenOnWheels",
     demoLink: "https://oven-on-wheels.vercel.app/",
   },
-  {
-    title: "MockMate",
-    description:
-      "MockMate is an AI-powered interview and exam preparation platform built with React (Vite) on the frontend and Node.js on the backend. It leverages Google's Gemini API to generate intelligent interview questions, evaluate responses, and provide insightful feedback. Currently, the project is being enhanced with LangChain to improve conversational AI capabilities, enabling dynamic, context-aware interactions. Whether you're preparing for a job interview or an exam, MockMate offers a seamless, interactive experience to refine your skills.",
-    techStack: ["React.js", "Express.js", "Node.js", "LangChain"],
-    imgSrc: "/image/MockMate.png",
-    codeLink: "https://github.com/sam10556/MockMate",
-    demoLink: "https://mock-mate-opal.vercel.app/",
-  },
-  {
-    title: "NattyFit",
-    description:
-      "The Gym Web App is a comprehensive fitness platform built with the MERN stack (MongoDB, Express, React, Node.js) to support users on their fitness journeys. It offers general content for all visitors, while registered users gain access to personalized features, including a workout tracker, a random workout generator, and an AI-powered fitness chatbot for guidance. Additionally, users can track their progress over time, making it easier to stay motivated and achieve their fitness goals.",
-    techStack: ["React.js", "Express.js", "Node.js", "MongoDB"],
-    imgSrc: "/image/NattyFit.png",
-    codeLink: "https://github.com/sam10556/React-NattyFit",
-    demoLink: "https://nattyfit-gym-app.vercel.app/",
-  },
+  // {
+  //   title: "MockMate",
+  //   description:
+  //     "MockMate is an AI-powered interview and exam preparation platform built with React (Vite) on the frontend and Node.js on the backend. It leverages Google's Gemini API to generate intelligent interview questions, evaluate responses, and provide insightful feedback. Currently, the project is being enhanced with LangChain to improve conversational AI capabilities, enabling dynamic, context-aware interactions. Whether you're preparing for a job interview or an exam, MockMate offers a seamless, interactive experience to refine your skills.",
+  //   techStack: ["React.js", "Express.js", "Node.js", "LangChain"],
+  //   imgSrc: "/image/MockMate.png",
+  //   codeLink: "https://github.com/sam10556/MockMate",
+  //   demoLink: "https://mock-mate-opal.vercel.app/",
+  // },
+  // {
+  //   title: "NattyFit",
+  //   description:
+  //     "The Gym Web App is a comprehensive fitness platform built with the MERN stack (MongoDB, Express, React, Node.js) to support users on their fitness journeys. It offers general content for all visitors, while registered users gain access to personalized features, including a workout tracker, a random workout generator, and an AI-powered fitness chatbot for guidance. Additionally, users can track their progress over time, making it easier to stay motivated and achieve their fitness goals.",
+  //   techStack: ["React.js", "Express.js", "Node.js", "MongoDB"],
+  //   imgSrc: "/image/NattyFit.png",
+  //   codeLink: "https://github.com/sam10556/React-NattyFit",
+  //   demoLink: "https://nattyfit-gym-app.vercel.app/",
+  // },
   {
     title: "Route Planning In Cpp",
     description:
@@ -139,7 +148,8 @@ const Project = () => {
             onMouseLeave={textLeave}
             className="text-[#2d2e32] dark:text-[#e4e4e7] text-3xl font-semibold mb-8"
           >
-            These are the recent projects to showcase my skills
+            RevOps systems, growth automation, and full-stack builds I've
+            shipped
           </h4>
         </div>
         <div id="container" className="mx-auto my-0 max-w-[135rem] px-10 py-0">
@@ -182,7 +192,7 @@ const Project = () => {
                             key={i}
                             onMouseEnter={textEnter}
                             onMouseLeave={textLeave}
-                            className="hover:underline cursor-pointer text-[#2d2e32] dark:text-[#82aaff]"
+                            className="hover:underline cursor-pointer px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded"
                           >
                             {tech}
                           </h2>
